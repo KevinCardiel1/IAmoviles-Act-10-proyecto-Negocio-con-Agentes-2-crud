@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "90325216333",
+    "project_id": "floreriaajolote",
+    "storage_bucket": "floreriaajolote.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90325216333:android:c05d7d7f8fd0d1b7200004",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "90325216333-d2q5qug3qvp3sh81u9rhbkjs9jojca7j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClwAK96dysc_ypZhDK4dEmXS6Vk-Y2_RQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "90325216333-d2q5qug3qvp3sh81u9rhbkjs9jojca7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
