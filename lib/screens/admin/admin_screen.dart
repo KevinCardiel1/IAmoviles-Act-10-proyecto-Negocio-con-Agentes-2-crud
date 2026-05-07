@@ -25,25 +25,27 @@ class AdminScreen extends StatelessWidget {
         ],
       ),
       body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildLargeMenuButton(
-                context,
-                icon: CommunityMaterialIcons.account_tie,
-                label: 'Empleados',
-                onPressed: () => context.go('/admin/employees'),
-              ),
-              const SizedBox(height: 30),
-              _buildLargeMenuButton(
-                context,
-                icon: CommunityMaterialIcons.flower,
-                label: 'Flores',
-                onPressed: () => context.go('/admin/flowers'),
-              ),
-            ],
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildLargeMenuButton(
+                  context,
+                  icon: CommunityMaterialIcons.account_tie,
+                  label: 'Empleados',
+                  onPressed: () => context.go('/admin/employees'),
+                ),
+                const SizedBox(height: 30),
+                _buildLargeMenuButton(
+                  context,
+                  icon: CommunityMaterialIcons.flower,
+                  label: 'Flores',
+                  onPressed: () => context.go('/admin/flowers'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -60,15 +62,19 @@ class AdminScreen extends StatelessWidget {
           backgroundColor: Theme.of(context).colorScheme.primaryContainer,
           foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 50),
             const SizedBox(width: 20),
-            Text(
-              label,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),

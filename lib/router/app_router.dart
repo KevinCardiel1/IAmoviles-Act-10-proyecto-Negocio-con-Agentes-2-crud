@@ -7,7 +7,6 @@ import 'package:myapp/screens/auth/forgot_password_screen.dart';
 import 'package:myapp/screens/admin/admin_screen.dart';
 import 'package:myapp/screens/admin/flower_management_screen.dart';
 import 'package:myapp/screens/admin/employee_management_screen.dart';
-import 'package:myapp/screens/user/user_screen.dart';
 
 class AppRouter {
   final AuthService authService;
@@ -19,7 +18,6 @@ class AppRouter {
     refreshListenable: authService,
     redirect: (BuildContext context, GoRouterState state) {
       final isAuthenticated = authService.isAuthenticated;
-      final user = authService.user;
       final isLoggingIn = state.matchedLocation == '/login' || state.matchedLocation == '/register' || state.matchedLocation == '/forgot-password';
 
       if (!isAuthenticated && !isLoggingIn) {
@@ -27,12 +25,7 @@ class AppRouter {
       }
 
       if (isAuthenticated && isLoggingIn) {
-        // SAFE CHECK: Verify user is not null before accessing properties.
-        if (user != null && user.email == 'admin@floreria.com') {
-          return '/admin';
-        } else {
-          return '/user';
-        }
+        return '/admin';
       }
 
       return null;
@@ -49,7 +42,6 @@ class AppRouter {
           GoRoute(path: 'employees', builder: (context, state) => const EmployeeManagementScreen()),
         ],
       ),
-      GoRoute(path: '/user', builder: (context, state) => const UserScreen()),
     ],
   );
 }

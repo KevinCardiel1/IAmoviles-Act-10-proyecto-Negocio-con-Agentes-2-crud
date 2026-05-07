@@ -1,53 +1,25 @@
-# Blueprint de la Aplicación Florería Ajolote
+# Floreria Tulipanes App Blueprint
 
-## Descripción General
+## Overview
 
-La Florería Ajolote es una aplicación de comercio electrónico desarrollada en Flutter que permite a los usuarios comprar flores y a los administradores gestionar el inventario y los empleados.
+This application is a comprehensive flower shop management system designed to streamline operations for both administrators and employees. The app provides a user-friendly interface for managing inventory, and employees.
 
-## Estructura del Proyecto
+## Implemented Features
 
-El proyecto sigue una arquitectura limpia, separando la lógica de negocio, la interfaz de usuario y los servicios.
+*   **Authentication:** Secure login and registration functionality with email and password, including a "forgot password" option. Routes are protected to ensure only authenticated users can access the application.
+*   **Admin Dashboard:** A central hub for administrators, providing access to key management modules.
+*   **Employee Management (CRUD):**
+    *   Create, Read, Update, and Delete employee records.
+    *   Fields: Nombre, Puesto, RFC, Horario, Salario.
+*   **Flower Management (CRUD):**
+    *   Create, Read, Update, and Delete flower inventory.
+    *   Fields: Nombre, Presentación, Proveedor, Stock, Es de Temporada (boolean).
+*   **Routing:** A robust routing system using `go_router` that directs users to the appropriate screens based on their authentication status.
+*   **Styling and UI:** A modern and responsive design featuring:
+    *   A consistent color scheme and typography.
+    *   Interactive elements like buttons and forms with clear visual feedback.
+    *   Mobile-friendly layouts that adapt to different screen sizes.
 
-- **`lib/`**: Directorio principal del código fuente.
-  - **`main.dart`**: Punto de entrada de la aplicación.
-  - **`models/`**: Contiene los modelos de datos (ej. `flower_model.dart`, `employee_model.dart`).
-  - **`screens/`**: Contiene las diferentes pantallas de la aplicación, organizadas por roles (admin, user, auth).
-  - **`services/`**: Contiene los servicios de la aplicación (ej. `auth_service.dart`, `firestore_service.dart`).
-  - **`widgets/`**: Contiene los widgets reutilizables (ej. `custom_header.dart`, `custom_footer.dart`).
-  - **`router/`**: Contiene la configuración de la navegación con `go_router`.
-  - **`theme/`**: Contiene la configuración del tema de la aplicación.
+## Current Plan
 
-## Características Implementadas
-
-- **Autenticación de usuarios:**
-  - Inicio de sesión y registro con Firebase Auth.
-  - Redirección basada en el rol del usuario (administrador o cliente).
-- **Panel de administrador:**
-  - Dashboard con estadísticas en tiempo real (número de flores y empleados).
-  - Gestión de empleados (CRUD completo).
-  - Gestión de flores (CRUD completo).
-- **Panel de cliente:**
-  - Pantalla de inicio que muestra las flores disponibles en una cuadrícula.
-  - Navegación básica con una barra de navegación inferior.
-- **Servicios genéricos:**
-  - `FirestoreService` genérico para interactuar con cualquier colección de Firestore.
-- **Diseño y tema:**
-  - Tema personalizado con una paleta de colores y fuentes consistentes.
-  - Widgets reutilizables para el encabezado y el pie de página.
-
-## Plan de Desarrollo
-
-- **Funcionalidad del carrito de compras:**
-  - Implementar la lógica para añadir flores al carrito de compras.
-  - Crear una pantalla para el carrito de compras donde los usuarios puedan ver y modificar su pedido.
-  - Integrar un proceso de pago.
-- **Perfil de usuario:**
-  - Crear una pantalla de perfil donde los usuarios puedan ver y actualizar su información.
-  - Mostrar el historial de pedidos del usuario.
-- **Mejoras en la interfaz de usuario:**
-  - Añadir animaciones y transiciones para mejorar la experiencia de usuario.
-  - Mejorar el diseño de la pantalla de detalles de la flor.
-- **Notificaciones:**
-  - Implementar notificaciones push para informar a los usuarios sobre el estado de sus pedidos.
-- **Pruebas:**
-  - Añadir pruebas unitarias y de widgets para asegurar la calidad del código.
+This marks the completion of the initial development phase. The core features for the administrator have been implemented and are fully functional. The next steps will involve testing and preparing for deployment.

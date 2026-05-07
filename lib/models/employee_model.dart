@@ -2,40 +2,40 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Employee {
   final String? id;
-  final String name;
-  final String position;
+  final String nombre;
+  final String puesto;
   final String rfc;
-  final String schedule;
-  final double salary;
+  final String horario;
+  final double salario;
 
   Employee({
     this.id,
-    required this.name,
-    required this.position,
+    required this.nombre,
+    required this.puesto,
     required this.rfc,
-    required this.schedule,
-    required this.salary,
+    required this.horario,
+    required this.salario,
   });
 
   factory Employee.fromFirestore(DocumentSnapshot<Map<String, dynamic>> snapshot) {
     final data = snapshot.data()!;
     return Employee(
       id: snapshot.id,
-      name: data['name'] ?? '',
-      position: data['position'] ?? '',
+      nombre: data['nombre'] ?? '',
+      puesto: data['puesto'] ?? '',
       rfc: data['rfc'] ?? '',
-      schedule: data['schedule'] ?? '',
-      salary: (data['salary'] as num?)?.toDouble() ?? 0.0,
+      horario: data['horario'] ?? '',
+      salario: (data['salario'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
   Map<String, dynamic> toFirestore() {
     return {
-      'name': name,
-      'position': position,
+      'nombre': nombre,
+      'puesto': puesto,
       'rfc': rfc,
-      'schedule': schedule,
-      'salary': salary,
+      'horario': horario,
+      'salario': salario,
     };
   }
 }

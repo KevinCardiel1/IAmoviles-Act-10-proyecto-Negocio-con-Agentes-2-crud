@@ -26,15 +26,18 @@ class EmployeeManagementScreen extends StatelessWidget {
             itemCount: employees.length,
             itemBuilder: (context, index) {
               final employee = employees[index];
-              return ListTile(
-                title: Text(employee.name),
-                subtitle: Text(employee.position),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(icon: const Icon(Icons.edit), onPressed: () => _showEmployeeForm(context, employee: employee)),
-                    IconButton(icon: const Icon(Icons.delete), onPressed: () => firestoreService.delete(employee.id!)),
-                  ],
+              return Card(
+                margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                child: ListTile(
+                  title: Text(employee.nombre, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text('${employee.puesto} - ${employee.horario}'),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(icon: const Icon(Icons.edit, color: Colors.blue), onPressed: () => _showEmployeeForm(context, employee: employee)),
+                      IconButton(icon: const Icon(Icons.delete, color: Colors.red), onPressed: () => firestoreService.delete(employee.id!)),
+                    ],
+                  ),
                 ),
               );
             },
@@ -44,14 +47,19 @@ class EmployeeManagementScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showEmployeeForm(context),
         child: const Icon(Icons.add),
+        tooltip: 'Añadir Empleado',
       ),
     );
   }
 
   void _showEmployeeForm(BuildContext context, {Employee? employee}) {
-    showDialog(
+    showModalBottomSheet(
       context: context,
-      builder: (context) => _EmployeeFormDialog(employee: employee),
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: MediaQuery.of(context).viewInsets,
+        child: _EmployeeFormDialog(employee: employee),
+      ),
     );
   }
 }
@@ -67,94 +75,103 @@ class _EmployeeFormDialog extends StatefulWidget {
 
 class _EmployeeFormDialogState extends State<_EmployeeFormDialog> {
   final _formKey = GlobalKey<FormState>();
-  late String _name;
-  late String _position;
+  late String _nombre;
+  late String _puesto;
   late String _rfc;
-  late String _schedule;
-  late double _salary;
+  late String _horario;
+  late double _salario;
 
   @override
   void initState() {
     super.initState();
-    _name = widget.employee?.name ?? '';
-    _position = widget.employee?.position ?? '';
+    _nombre = widget.employee?.nombre ?? '';
+    _puesto = widget.employee?.puesto ?? '';
     _rfc = widget.employee?.rfc ?? '';
-    _schedule = widget.employee?.schedule ?? '';
-    _salary = widget.employee?.salary ?? 0.0;
+    _horario = widget.employee?.horario ?? '';
+    _salario = widget.employee?.salario ?? 0.0;
   }
 
   @override
   Widget build(BuildContext context) {
     final firestoreService = Provider.of<FirestoreService<Employee>>(context, listen: false);
-    return AlertDialog(
-      title: Text(widget.employee == null ? 'Añadir Empleado' : 'Editar Empleado'),
-      content: Form(
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Form(
         key: _formKey,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Text(widget.employee == null ? 'Añadir Empleado' : 'Editar Empleado', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 20),
               TextFormField(
-                initialValue: _name,
-                decoration: const InputDecoration(labelText: 'Nombre'),
-                onSaved: (value) => _name = value!,
+                initialValue: _nombre,
+                decoration: const InputDecoration(labelText: 'Nombre', border: OutlineInputBorder()),
+                onSaved: (value) => _nombre = value!,
                 validator: (value) => value!.isEmpty ? 'Por favor, introduce un nombre' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
-                initialValue: _position,
-                decoration: const InputDecoration(labelText: 'Puesto'),
-                onSaved: (value) => _position = value!,
+                initialValue: _puesto,
+                decoration: const InputDecoration(labelText: 'Puesto', border: OutlineInputBorder()),
+                onSaved: (value) => _puesto = value!,
                 validator: (value) => value!.isEmpty ? 'Por favor, introduce un puesto' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
                 initialValue: _rfc,
-                decoration: const InputDecoration(labelText: 'RFC'),
+                decoration: const InputDecoration(labelText: 'RFC', border: OutlineInputBorder()),
                 onSaved: (value) => _rfc = value!,
                 validator: (value) => value!.isEmpty ? 'Por favor, introduce un RFC' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
-                initialValue: _schedule,
-                decoration: const InputDecoration(labelText: 'Horario'),
-                onSaved: (value) => _schedule = value!,
+                initialValue: _horario,
+                decoration: const InputDecoration(labelText: 'Horario', border: OutlineInputBorder()),
+                onSaved: (value) => _horario = value!,
                 validator: (value) => value!.isEmpty ? 'Por favor, introduce un horario' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
-                initialValue: _salary.toString(),
-                decoration: const InputDecoration(labelText: 'Salario'),
+                initialValue: _salario.toString(),
+                decoration: const InputDecoration(labelText: 'Salario', border: OutlineInputBorder()),
                 keyboardType: TextInputType.number,
-                onSaved: (value) => _salary = double.parse(value!),
+                onSaved: (value) => _salario = double.parse(value!),
                 validator: (value) => value!.isEmpty ? 'Por favor, introduce un salario' : null,
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        _formKey.currentState!.save();
+                        final newEmployee = Employee(
+                          id: widget.employee?.id,
+                          nombre: _nombre,
+                          puesto: _puesto,
+                          rfc: _rfc,
+                          horario: _horario,
+                          salario: _salario,
+                        );
+                        if (widget.employee == null) {
+                          firestoreService.add(newEmployee);
+                        } else {
+                          firestoreService.update(newEmployee.id!, newEmployee);
+                        }
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    child: Text(widget.employee == null ? 'Añadir' : 'Guardar'),
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
-        ElevatedButton(
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              _formKey.currentState!.save();
-              final newEmployee = Employee(
-                id: widget.employee?.id, // Conserva el ID si se está editando
-                name: _name,
-                position: _position,
-                rfc: _rfc,
-                schedule: _schedule,
-                salary: _salary,
-              );
-              if (widget.employee == null) {
-                firestoreService.add(newEmployee);
-              } else {
-                // Asegúrate de que el método de actualización reciba el ID y el objeto
-                firestoreService.update(newEmployee.id!, newEmployee);
-              }
-              Navigator.of(context).pop();
-            }
-          },
-          child: Text(widget.employee == null ? 'Añadir' : 'Guardar'),
-        ),
-      ],
     );
   }
 }

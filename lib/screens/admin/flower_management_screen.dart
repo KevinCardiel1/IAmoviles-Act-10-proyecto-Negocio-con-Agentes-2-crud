@@ -26,16 +26,18 @@ class FlowerManagementScreen extends StatelessWidget {
             itemCount: flowers.length,
             itemBuilder: (context, index) {
               final flower = flowers[index];
-              return ListTile(
-                leading: Image.network(flower.imageUrl, width: 50, height: 50, fit: BoxFit.cover),
-                title: Text(flower.name),
-                subtitle: Text('\$${flower.price.toStringAsFixed(2)}'),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(icon: const Icon(Icons.edit), onPressed: () => _showFlowerForm(context, flower: flower)),
-                    IconButton(icon: const Icon(Icons.delete), onPressed: () => firestoreService.delete(flower.id!)),
-                  ],
+              return Card(
+                margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                child: ListTile(
+                  title: Text(flower.nombre, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text('${flower.presentacion} - Stock: ${flower.stock}'),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(icon: const Icon(Icons.edit, color: Colors.blue), onPressed: () => _showFlowerForm(context, flower: flower)),
+                      IconButton(icon: const Icon(Icons.delete, color: Colors.red), onPressed: () => firestoreService.delete(flower.id!)),
+                    ],
+                  ),
                 ),
               );
             },
@@ -45,14 +47,19 @@ class FlowerManagementScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showFlowerForm(context),
         child: const Icon(Icons.add),
+        tooltip: 'Añadir Flor',
       ),
     );
   }
 
   void _showFlowerForm(BuildContext context, {Flower? flower}) {
-    showDialog(
+    showModalBottomSheet(
       context: context,
-      builder: (context) => _FlowerFormDialog(flower: flower),
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: MediaQuery.of(context).viewInsets,
+        child: _FlowerFormDialog(flower: flower),
+      ),
     );
   }
 }
@@ -68,120 +75,101 @@ class _FlowerFormDialog extends StatefulWidget {
 
 class _FlowerFormDialogState extends State<_FlowerFormDialog> {
   final _formKey = GlobalKey<FormState>();
-  late String _name;
-  late String _description;
-  late double _price;
-  late String _imageUrl;
+  late String _nombre;
+  late String _presentacion;
+  late String _proveedor;
   late int _stock;
-  late String _provider;
-  late String _presentation;
-  late bool _isSeasonal;
+  late bool _esTemporada;
 
   @override
   void initState() {
     super.initState();
-    _name = widget.flower?.name ?? '';
-    _description = widget.flower?.description ?? '';
-    _price = widget.flower?.price ?? 0.0;
-    _imageUrl = widget.flower?.imageUrl ?? '';
+    _nombre = widget.flower?.nombre ?? '';
+    _presentacion = widget.flower?.presentacion ?? '';
+    _proveedor = widget.flower?.proveedor ?? '';
     _stock = widget.flower?.stock ?? 0;
-    _provider = widget.flower?.provider ?? '';
-    _presentation = widget.flower?.presentation ?? '';
-    _isSeasonal = widget.flower?.isSeasonal ?? false;
+    _esTemporada = widget.flower?.esTemporada ?? false;
   }
 
   @override
   Widget build(BuildContext context) {
     final firestoreService = Provider.of<FirestoreService<Flower>>(context, listen: false);
-    return AlertDialog(
-      title: Text(widget.flower == null ? 'Añadir Flor' : 'Editar Flor'),
-      content: Form(
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Form(
         key: _formKey,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Text(widget.flower == null ? 'Añadir Flor' : 'Editar Flor', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 20),
               TextFormField(
-                initialValue: _name,
-                decoration: const InputDecoration(labelText: 'Nombre'),
-                onSaved: (value) => _name = value!,
+                initialValue: _nombre,
+                decoration: const InputDecoration(labelText: 'Nombre', border: OutlineInputBorder()),
+                onSaved: (value) => _nombre = value!,
                 validator: (value) => value!.isEmpty ? 'Introduce un nombre' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
-                initialValue: _description,
-                decoration: const InputDecoration(labelText: 'Descripción'),
-                onSaved: (value) => _description = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce una descripción' : null,
+                initialValue: _presentacion,
+                decoration: const InputDecoration(labelText: 'Presentación', border: OutlineInputBorder()),
+                onSaved: (value) => _presentacion = value!,
+                validator: (value) => value!.isEmpty ? 'Introduce una presentación' : null,
               ),
+              const SizedBox(height: 12),
               TextFormField(
-                initialValue: _price.toString(),
-                decoration: const InputDecoration(labelText: 'Precio'),
-                keyboardType: TextInputType.number,
-                onSaved: (value) => _price = double.parse(value!),
-                validator: (value) => value!.isEmpty ? 'Introduce un precio' : null,
+                initialValue: _proveedor,
+                decoration: const InputDecoration(labelText: 'Proveedor', border: OutlineInputBorder()),
+                onSaved: (value) => _proveedor = value!,
+                validator: (value) => value!.isEmpty ? 'Introduce un proveedor' : null,
               ),
-              TextFormField(
-                initialValue: _imageUrl,
-                decoration: const InputDecoration(labelText: 'URL de la Imagen'),
-                onSaved: (value) => _imageUrl = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce una URL de imagen' : null,
-              ),
+              const SizedBox(height: 12),
               TextFormField(
                 initialValue: _stock.toString(),
-                decoration: const InputDecoration(labelText: 'Stock'),
+                decoration: const InputDecoration(labelText: 'Stock', border: OutlineInputBorder()),
                 keyboardType: TextInputType.number,
                 onSaved: (value) => _stock = int.parse(value!),
                 validator: (value) => value!.isEmpty ? 'Introduce un stock' : null,
               ),
-              TextFormField(
-                initialValue: _provider,
-                decoration: const InputDecoration(labelText: 'Proveedor'),
-                onSaved: (value) => _provider = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce un proveedor' : null,
-              ),
-              TextFormField(
-                initialValue: _presentation,
-                decoration: const InputDecoration(labelText: 'Presentación'),
-                onSaved: (value) => _presentation = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce una presentación' : null,
-              ),
               SwitchListTile(
                 title: const Text('¿Es de temporada?'),
-                value: _isSeasonal,
-                onChanged: (value) => setState(() => _isSeasonal = value),
+                value: _esTemporada,
+                onChanged: (value) => setState(() => _esTemporada = value),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        _formKey.currentState!.save();
+                        final flower = Flower(
+                          id: widget.flower?.id,
+                          nombre: _nombre,
+                          presentacion: _presentacion,
+                          proveedor: _proveedor,
+                          stock: _stock,
+                          esTemporada: _esTemporada,
+                        );
+                        if (widget.flower == null) {
+                          firestoreService.add(flower);
+                        } else {
+                          firestoreService.update(flower.id!, flower);
+                        }
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    child: Text(widget.flower == null ? 'Añadir' : 'Guardar'),
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
-        ElevatedButton(
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              _formKey.currentState!.save();
-              final flower = Flower(
-                id: widget.flower?.id,
-                name: _name,
-                description: _description,
-                price: _price,
-                imageUrl: _imageUrl,
-                stock: _stock,
-                provider: _provider,
-                presentation: _presentation,
-                isSeasonal: _isSeasonal,
-              );
-              if (widget.flower == null) {
-                firestoreService.add(flower);
-              } else {
-                firestoreService.update(flower.id!, flower);
-              }
-              Navigator.of(context).pop();
-            }
-          },
-          child: Text(widget.flower == null ? 'Añadir' : 'Guardar'),
-        ),
-      ],
     );
   }
 }
