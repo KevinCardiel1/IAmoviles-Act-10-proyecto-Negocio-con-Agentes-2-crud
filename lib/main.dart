@@ -6,10 +6,8 @@ import 'package:myapp/models/employee_model.dart';
 import 'package:myapp/models/flower_model.dart';
 import 'package:myapp/router/app_router.dart';
 import 'package:myapp/services/auth_service.dart';
-import 'package:myapp/services/cart_service.dart';
 import 'package:myapp/services/firestore_service.dart';
-import 'package:myapp/providers/tab_provider.dart';
-import 'package:myapp/theme/theme.dart';
+import 'package:myapp/theme/app_theme.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -18,7 +16,6 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Create long-lived services and router ONCE.
   final authService = AuthService(FirebaseAuth.instance);
   final appRouter = AppRouter(authService);
 
@@ -35,11 +32,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // Use .value for existing ChangeNotifier instances.
         ChangeNotifierProvider.value(value: authService),
-        // Use .create for new instances.
-        ChangeNotifierProvider(create: (_) => CartService()),
-        ChangeNotifierProvider(create: (_) => TabProvider()),
         Provider<FirestoreService<Employee>>(
           create: (_) => FirestoreService<Employee>(
               'empleados', 
@@ -59,7 +52,7 @@ class MyApp extends StatelessWidget {
         title: 'Florería Ajolote',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.system, // Consider managing this with a Provider for dynamic theme switching
+        themeMode: ThemeMode.system,
         routerConfig: appRouter.router,
         debugShowCheckedModeBanner: false,
       ),
