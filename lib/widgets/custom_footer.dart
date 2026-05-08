@@ -9,21 +9,21 @@ class CustomFooter extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 40.0, horizontal: 20.0),
+      padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
       color: theme.colorScheme.surface, // Use a color from the theme
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: 5),
           Text(
-            '© 2024 Kevin Cardiel Sanchez | 6-I',
+            '© 2026 Kevin Cardiel Sanchez | 6-I',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
               color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 5),
         ],
       ),
     );
