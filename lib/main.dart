@@ -34,25 +34,19 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider.value(value: authService),
         Provider<FirestoreService<Employee>>(
-          create: (_) => FirestoreService<Employee>(
-              'empleados', 
-              Employee.fromFirestore, 
-              (employee) => employee.toFirestore()
-          ),
+          create: (_) => FirestoreService<Employee>('empleados',
+              Employee.fromFirestore, (employee) => employee.toFirestore()),
         ),
         Provider<FirestoreService<Flower>>(
           create: (_) => FirestoreService<Flower>(
-              'flores', 
-              Flower.fromFirestore, 
-              (flower) => flower.toFirestore()
-          ),
+              'flores', Flower.fromFirestore, (flower) => flower.toFirestore()),
         ),
       ],
       child: MaterialApp.router(
         title: 'Florería Ajolote',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.system,
+        themeMode: ThemeMode.dark, // Set default theme to dark
         routerConfig: appRouter.router,
         debugShowCheckedModeBanner: false,
       ),

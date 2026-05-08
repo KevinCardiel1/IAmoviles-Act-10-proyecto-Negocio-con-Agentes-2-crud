@@ -29,13 +29,20 @@ class EmployeeManagementScreen extends StatelessWidget {
               return Card(
                 margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 child: ListTile(
-                  title: Text(employee.nombre, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  title: Text(employee.nombre,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
                   subtitle: Text('${employee.puesto} - ${employee.horario}'),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(icon: const Icon(Icons.edit, color: Colors.blue), onPressed: () => _showEmployeeForm(context, employee: employee)),
-                      IconButton(icon: const Icon(Icons.delete, color: Colors.red), onPressed: () => firestoreService.delete(employee.id!)),
+                      IconButton(
+                          icon: const Icon(Icons.edit, color: Colors.blue),
+                          onPressed: () =>
+                              _showEmployeeForm(context, employee: employee)),
+                      IconButton(
+                          icon: const Icon(Icons.delete, color: Colors.red),
+                          onPressed: () =>
+                              firestoreService.delete(employee.id!)),
                     ],
                   ),
                 ),
@@ -93,7 +100,8 @@ class _EmployeeFormDialogState extends State<_EmployeeFormDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final firestoreService = Provider.of<FirestoreService<Employee>>(context, listen: false);
+    final firestoreService =
+        Provider.of<FirestoreService<Employee>>(context, listen: false);
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Form(
@@ -102,48 +110,64 @@ class _EmployeeFormDialogState extends State<_EmployeeFormDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(widget.employee == null ? 'Añadir Empleado' : 'Editar Empleado', style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                  widget.employee == null
+                      ? 'Añadir Empleado'
+                      : 'Editar Empleado',
+                  style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 20),
               TextFormField(
                 initialValue: _nombre,
-                decoration: const InputDecoration(labelText: 'Nombre', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Nombre', border: OutlineInputBorder()),
                 onSaved: (value) => _nombre = value!,
-                validator: (value) => value!.isEmpty ? 'Por favor, introduce un nombre' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Por favor, introduce un nombre' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _puesto,
-                decoration: const InputDecoration(labelText: 'Puesto', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Puesto', border: OutlineInputBorder()),
                 onSaved: (value) => _puesto = value!,
-                validator: (value) => value!.isEmpty ? 'Por favor, introduce un puesto' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Por favor, introduce un puesto' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _rfc,
-                decoration: const InputDecoration(labelText: 'RFC', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'RFC', border: OutlineInputBorder()),
                 onSaved: (value) => _rfc = value!,
-                validator: (value) => value!.isEmpty ? 'Por favor, introduce un RFC' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Por favor, introduce un RFC' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _horario,
-                decoration: const InputDecoration(labelText: 'Horario', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Horario', border: OutlineInputBorder()),
                 onSaved: (value) => _horario = value!,
-                validator: (value) => value!.isEmpty ? 'Por favor, introduce un horario' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Por favor, introduce un horario' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _salario.toString(),
-                decoration: const InputDecoration(labelText: 'Salario', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Salario', border: OutlineInputBorder()),
                 keyboardType: TextInputType.number,
                 onSaved: (value) => _salario = double.parse(value!),
-                validator: (value) => value!.isEmpty ? 'Por favor, introduce un salario' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Por favor, introduce un salario' : null,
               ),
               const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+                  TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Cancelar')),
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {

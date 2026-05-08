@@ -29,13 +29,20 @@ class FlowerManagementScreen extends StatelessWidget {
               return Card(
                 margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 child: ListTile(
-                  title: Text(flower.nombre, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text('${flower.presentacion} - Stock: ${flower.stock}'),
+                  title: Text(flower.nombre,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle:
+                      Text('${flower.presentacion} - Stock: ${flower.stock}'),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(icon: const Icon(Icons.edit, color: Colors.blue), onPressed: () => _showFlowerForm(context, flower: flower)),
-                      IconButton(icon: const Icon(Icons.delete, color: Colors.red), onPressed: () => firestoreService.delete(flower.id!)),
+                      IconButton(
+                          icon: const Icon(Icons.edit, color: Colors.blue),
+                          onPressed: () =>
+                              _showFlowerForm(context, flower: flower)),
+                      IconButton(
+                          icon: const Icon(Icons.delete, color: Colors.red),
+                          onPressed: () => firestoreService.delete(flower.id!)),
                     ],
                   ),
                 ),
@@ -93,7 +100,8 @@ class _FlowerFormDialogState extends State<_FlowerFormDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final firestoreService = Provider.of<FirestoreService<Flower>>(context, listen: false);
+    final firestoreService =
+        Provider.of<FirestoreService<Flower>>(context, listen: false);
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Form(
@@ -102,35 +110,44 @@ class _FlowerFormDialogState extends State<_FlowerFormDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(widget.flower == null ? 'Añadir Flor' : 'Editar Flor', style: Theme.of(context).textTheme.titleLarge),
+              Text(widget.flower == null ? 'Añadir Flor' : 'Editar Flor',
+                  style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 20),
               TextFormField(
                 initialValue: _nombre,
-                decoration: const InputDecoration(labelText: 'Nombre', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Nombre', border: OutlineInputBorder()),
                 onSaved: (value) => _nombre = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce un nombre' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Introduce un nombre' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _presentacion,
-                decoration: const InputDecoration(labelText: 'Presentación', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Presentación', border: OutlineInputBorder()),
                 onSaved: (value) => _presentacion = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce una presentación' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Introduce una presentación' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _proveedor,
-                decoration: const InputDecoration(labelText: 'Proveedor', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Proveedor', border: OutlineInputBorder()),
                 onSaved: (value) => _proveedor = value!,
-                validator: (value) => value!.isEmpty ? 'Introduce un proveedor' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Introduce un proveedor' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 initialValue: _stock.toString(),
-                decoration: const InputDecoration(labelText: 'Stock', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: 'Stock', border: OutlineInputBorder()),
                 keyboardType: TextInputType.number,
                 onSaved: (value) => _stock = int.parse(value!),
-                validator: (value) => value!.isEmpty ? 'Introduce un stock' : null,
+                validator: (value) =>
+                    value!.isEmpty ? 'Introduce un stock' : null,
               ),
               SwitchListTile(
                 title: const Text('¿Es de temporada?'),
@@ -141,7 +158,9 @@ class _FlowerFormDialogState extends State<_FlowerFormDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+                  TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Cancelar')),
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {

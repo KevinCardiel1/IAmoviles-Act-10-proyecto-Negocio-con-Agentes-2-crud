@@ -31,7 +31,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       await authService.sendPasswordResetEmail(_emailController.text.trim());
       if (mounted) {
         scaffoldMessenger.showSnackBar(
-          const SnackBar(content: Text('Se ha enviado un correo para restablecer la contraseña.')),
+          const SnackBar(
+              content: Text(
+                  'Se ha enviado un correo para restablecer la contraseña.')),
         );
         router.go('/login');
       }
@@ -63,11 +65,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Restablecer Contraseña', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                    const Text('Restablecer Contraseña',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 20),
                     TextFormField(
                       controller: _emailController,
-                      decoration: const InputDecoration(labelText: 'Correo Electrónico'),
+                      decoration: const InputDecoration(
+                          labelText: 'Correo Electrónico'),
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 20),

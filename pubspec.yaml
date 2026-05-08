@@ -17,6 +17,7 @@ dependencies:
   provider: ^6.1.5+1
   flutter_launcher_icons: ^0.13.1
   community_material_icon: ^5.9.55
+  font_awesome_flutter: ^11.0.0
 
 dev_dependencies:
   flutter_test:

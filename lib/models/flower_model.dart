@@ -17,7 +17,8 @@ class Flower {
     required this.esTemporada,
   });
 
-  factory Flower.fromFirestore(DocumentSnapshot<Map<String, dynamic>> snapshot) {
+  factory Flower.fromFirestore(
+      DocumentSnapshot<Map<String, dynamic>> snapshot) {
     final data = snapshot.data()!;
     return Flower(
       id: snapshot.id,

@@ -51,28 +51,36 @@ class AppTheme {
   }
 
   static TextTheme _getTextTheme({required Brightness brightness}) {
-    final textColor = brightness == Brightness.light ? Colors.black87 : const Color(0xDDFFFFFF);
+    final textColor = brightness == Brightness.light
+        ? Colors.black87
+        : const Color(0xDDFFFFFF);
 
     return TextTheme(
-      displayLarge: GoogleFonts.lobster(fontSize: 48, fontWeight: FontWeight.bold, color: primarySeedColor),
-      titleLarge: GoogleFonts.roboto(fontSize: 22, fontWeight: FontWeight.bold, color: textColor),
+      displayLarge: GoogleFonts.lobster(
+          fontSize: 48, fontWeight: FontWeight.bold, color: primarySeedColor),
+      titleLarge: GoogleFonts.roboto(
+          fontSize: 22, fontWeight: FontWeight.bold, color: textColor),
       bodyMedium: GoogleFonts.roboto(fontSize: 16, color: textColor),
-      labelLarge: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+      labelLarge: GoogleFonts.roboto(
+          fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
     );
   }
 
-  static ElevatedButtonThemeData _getElevatedButtonTheme(ColorScheme colorScheme) {
+  static ElevatedButtonThemeData _getElevatedButtonTheme(
+      ColorScheme colorScheme) {
     return ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
       ),
     );
   }
 
-  static InputDecorationTheme _getInputDecorationTheme(ColorScheme colorScheme) {
+  static InputDecorationTheme _getInputDecorationTheme(
+      ColorScheme colorScheme) {
     return InputDecorationTheme(
       filled: true,
       fillColor: colorScheme.surfaceContainerHighest,

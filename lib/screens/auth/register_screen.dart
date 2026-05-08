@@ -36,28 +36,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     final authService = Provider.of<AuthService>(context, listen: false);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final router = GoRouter.of(context);
 
     try {
       await authService.createUserWithEmailAndPassword(
         _emailController.text.trim(),
         _passwordController.text.trim(),
       );
-      if (mounted) {
-        router.go('/user');
-      }
+      // The router's redirect logic will handle navigation automatically.
     } on FirebaseAuthException catch (e) {
-      // Print the detailed error to the console
-      print('FirebaseAuthException: $e');
       if (mounted) {
         scaffoldMessenger.showSnackBar(
-          SnackBar(content: Text(e.message ?? 'Ha ocurrido un error')),
+          SnackBar(content: Text(e.message ?? 'Ha ocurrido un error al registrarse.')),
         );
       }
-    } catch (e, s) {
-      // Print the detailed error and stack trace to the console
-      print('Unexpected error: $e');
-      print('Stack trace: $s');
+    } catch (e) {
       if (mounted) {
         scaffoldMessenger.showSnackBar(
           const SnackBar(content: Text('Ha ocurrido un error inesperado.')),
@@ -79,23 +71,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Registro', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                    const Text('Registro',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 20),
                     TextFormField(
                       controller: _emailController,
-                      decoration: const InputDecoration(labelText: 'Correo Electrónico'),
+                      decoration: const InputDecoration(
+                          labelText: 'Correo Electrónico'),
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 10),
                     TextFormField(
                       controller: _passwordController,
-                      decoration: const InputDecoration(labelText: 'Contraseña'),
+                      decoration:
+                          const InputDecoration(labelText: 'Contraseña'),
                       obscureText: true,
                     ),
                     const SizedBox(height: 10),
                     TextFormField(
                       controller: _confirmPasswordController,
-                      decoration: const InputDecoration(labelText: 'Confirmar Contraseña'),
+                      decoration: const InputDecoration(
+                          labelText: 'Confirmar Contraseña'),
                       obscureText: true,
                     ),
                     const SizedBox(height: 20),

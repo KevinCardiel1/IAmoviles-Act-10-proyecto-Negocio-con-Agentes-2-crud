@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-typedef FromFirestore<T> = T Function(DocumentSnapshot<Map<String, dynamic>> snapshot);
+typedef FromFirestore<T> = T Function(
+    DocumentSnapshot<Map<String, dynamic>> snapshot);
 typedef ToFirestore<T> = Map<String, dynamic> Function(T model);
 
 class FirestoreService<T> {
@@ -10,10 +11,11 @@ class FirestoreService<T> {
   late final CollectionReference<T> _collectionRef;
 
   FirestoreService(this.collectionPath, this.fromFirestore, this.toFirestore) {
-    _collectionRef = FirebaseFirestore.instance.collection(collectionPath).withConverter<T>(
-          fromFirestore: (snapshot, _) => fromFirestore(snapshot),
-          toFirestore: (model, _) => toFirestore(model),
-        );
+    _collectionRef =
+        FirebaseFirestore.instance.collection(collectionPath).withConverter<T>(
+              fromFirestore: (snapshot, _) => fromFirestore(snapshot),
+              toFirestore: (model, _) => toFirestore(model),
+            );
   }
 
   Stream<List<T>> getStream() {

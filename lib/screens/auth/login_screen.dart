@@ -34,29 +34,28 @@ class _LoginScreenState extends State<LoginScreen> {
         _emailController.text.trim(),
         _passwordController.text.trim(),
       );
-      
+
       if (mounted) {
         final user = authService.user;
         if (user != null) {
-          router.go(user.email == 'admin@floreria.com' ? '/admin' : '/user');
+          router.go('/admin');
         } else {
-          // This case is a safeguard and should not normally be reached.
-          print('Login successful, but user object is null.');
           scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('No se pudo verificar la información del usuario después de iniciar sesión.')),
+            const SnackBar(
+                content: Text(
+                    'No se pudo verificar la información del usuario después de iniciar sesión.')),
           );
         }
       }
     } on FirebaseAuthException catch (e) {
-      print('FirebaseAuthException: ${e.code} - ${e.message}');
       if (mounted) {
         scaffoldMessenger.showSnackBar(
-          SnackBar(content: Text(e.message ?? 'Ha ocurrido un error durante el inicio de sesión.')),
+          SnackBar(
+              content: Text(e.message ??
+                  'Ha ocurrido un error durante el inicio de sesión.')),
         );
       }
-    } catch (e, s) {
-      print('Unexpected error during login: $e');
-      print('Stack trace: $s');
+    } catch (e) {
       if (mounted) {
         scaffoldMessenger.showSnackBar(
           const SnackBar(content: Text('Ha ocurrido un error inesperado.')),
@@ -78,17 +77,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Inicio de Sesión', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                    const Text('Inicio de Sesión',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 20),
                     TextFormField(
                       controller: _emailController,
-                      decoration: const InputDecoration(labelText: 'Correo Electrónico'),
+                      decoration: const InputDecoration(
+                          labelText: 'Correo Electrónico'),
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 10),
                     TextFormField(
                       controller: _passwordController,
-                      decoration: const InputDecoration(labelText: 'Contraseña'),
+                      decoration:
+                          const InputDecoration(labelText: 'Contraseña'),
                       obscureText: true,
                     ),
                     const SizedBox(height: 20),

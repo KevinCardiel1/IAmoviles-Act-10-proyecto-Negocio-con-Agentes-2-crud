@@ -17,7 +17,8 @@ class Employee {
     required this.salario,
   });
 
-  factory Employee.fromFirestore(DocumentSnapshot<Map<String, dynamic>> snapshot) {
+  factory Employee.fromFirestore(
+      DocumentSnapshot<Map<String, dynamic>> snapshot) {
     final data = snapshot.data()!;
     return Employee(
       id: snapshot.id,
